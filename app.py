@@ -54,6 +54,7 @@ from src.ui.history_panel import (
     render_chat_history_panel,
     render_document_management
 )
+from src.ui.eval_panel import render_eval_panel
 
 
 def main():
@@ -77,7 +78,7 @@ def main():
         render_chat_history_sidebar()
 
     # 主界面标签页
-    tab1, tab2, tab3 = st.tabs(["💬 智能问答", "📚 文献管理", "📋 对话历史"])
+    tab1, tab2, tab3, tab4 = st.tabs(["💬 智能问答", "📚 文献管理", "📋 对话历史", "📊 系统评估"])
     
     with tab1:
         # 聊天界面
@@ -99,6 +100,10 @@ def main():
     with tab3:
         # 对话历史
         render_chat_history_panel()
+    
+    with tab4:
+        # 系统评估
+        render_eval_panel(st.session_state.get("rag"))
 
 
 if __name__ == "__main__":

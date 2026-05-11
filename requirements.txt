@@ -29,3 +29,6 @@ aiosqlite>=0.19.0
 
 # 工具库
 python-multipart>=0.0.5
+
+# RAG 评估框架
+ragas>=0.4.0

@@ -431,6 +431,21 @@ class KnowledgeBaseService:
             if self._md5_cache is not None:
                 self._md5_cache.add(md5_hex)
         
+        # 7. 保存文献元数据到数据库（供文献管理Tab使用）
+        try:
+            from src.services.chat_history import DocumentManagementService
+            doc_service = DocumentManagementService()
+            file_size = len(data) if isinstance(data, bytes) else len(text_data.encode('utf-8'))
+            doc_service.save_document_metadata(
+                filename=filename,
+                file_hash=md5_hex,
+                file_size=file_size,
+                chunk_count=total_chunks
+            )
+            log(f"  [META] 文献元数据已保存")
+        except Exception as e:
+            log(f"  [WARN] 保存文献元数据失败: {e}")
+        
         elapsed = time.time() - start_time
         speed = total_chunks / elapsed if elapsed > 0 else 0
         log(f"[OK] {filename} 完成 ({elapsed:.1f}秒, {speed:.1f}块/秒)")
