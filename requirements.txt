@@ -1,0 +1,31 @@
+# AI 项目依赖
+langchain>=0.3.0
+langchain-community>=0.4.0
+langchain-core>=0.3.0
+langgraph>=0.1.0
+
+# 通义千问 嵌入模型
+dashscope>=1.20.0
+
+# Chroma 向量数据库（用于检索）
+chromadb>=0.4.0
+langchain-chroma>=0.1.0
+
+# 前端
+streamlit>=1.50.0
+
+# 文档处理
+pypdf>=6.0.0
+langchain-text-splitters>=0.0.1
+
+# 配置管理
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# 数据库 (对话历史持久化)
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0
+
+# 工具库
+python-multipart>=0.0.5

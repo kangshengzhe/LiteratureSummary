@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data & DB
+chroma_db/
+databases/
+chat_history/
+literature_texts/
+data/
+
+# Environment
+.env
+.venv/
+venv/
+
+# Upload progress
+upload_progress.json
+md5.txt
+
+# Test
+.coverage
+htmlcov/
+.pytest_cache/
